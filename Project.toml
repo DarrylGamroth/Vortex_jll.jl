@@ -1,0 +1,23 @@
+name = "Vortex_jll"
+uuid = "85f7f4a7-a12e-4ee9-8bd3-029d81bb7692"
+version = "0.1.0+0"
+
+[deps]
+Artifacts = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
+JLLWrappers = "692b3bcd-3c85-4b1f-b108-f13ce0eb3210"
+Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
+
+[compat]
+Aqua = "0.8.19"
+Test = "1"
+Artifacts = "1"
+JLLWrappers = "1.7"
+Libdl = "1"
+julia = "1.10"
+
+[extras]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Aqua", "Test"]
