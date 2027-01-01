@@ -30,32 +30,47 @@ Julia. Keep one provider for the process lifetime, including finalizers.
 
 ## Native sources and rebuild
 
-[build-native.sh](build-native.sh) fetches the pinned Vortex fork and
-vortex-stream revisions, checks the SHA-256 of the
-[Apache-2.0 source patch](https://github.com/DarrylGamroth/Vortex_jll.jl/releases/download/Vortex-v0.1.0%2B0/vortex-julia.patch)
-and builds the combined library. The patch contains the C bindings, tensor
-operations, exact footer reads, union registration, Cargo wiring and lockfile.
-It links stream and core to the same Vortex types. The fork alone lacks these
-bindings. This release uses Rust 1.101.0 stable on Linux with GCC, CMake,
-Clang, pkg-config, Git, curl and Julia. Run from this repository.
+[build-native.sh](build-native.sh) checks out two full Git commit IDs into
+a new directory, verifies both checkouts and builds `vortex-ffi` with
+`--locked --features stream`. The fork includes the C bindings and maps
+the standalone stream dependencies to the same Vortex types. Keep the
+two source directories side by side.
+
+The shipped 0.1.0+0 artifact and its checksums are unchanged. To reproduce
+that historical build, use the recipe at
+[`3339714`](https://github.com/DarrylGamroth/Vortex_jll.jl/blob/3339714101eff3cf0f8e3ac761f1081ee4a50325/build-native.sh).
+The current recipe targets the next CPU build and needs no release patch.
+
+Run from this repository on Linux with Rust stable (tested with 1.101.0),
+GCC, CMake, Clang, pkg-config, Git and Julia. The default Git base is
+`https://github.com/DarrylGamroth`. Before publishing the pinned commits,
+or when using a local mirror, set `VORTEX_GIT_BASE` to a parent URL
+containing both `vortex` and `vortex-stream`. For sibling local repositories
+use `export VORTEX_GIT_BASE="file://$(dirname "$PWD")"`. Git reads the
+pinned commits even when a local checkout has uncommitted changes.
 
 ```sh
-./build-native.sh /tmp/vortex-build
-export VORTEX_LIBRARY=/tmp/vortex-build/vortex/target/release/libvortex_ffi.so
-julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
+build=$(mktemp -d)
+RUSTUP_TOOLCHAIN=stable ./build-native.sh "$build/src"
+export VORTEX_LIBRARY="$build/src/vortex/target/release/libvortex_ffi.so"
+julia --startup-file=no --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
+julia --startup-file=no --project=. test/override.jl
 ```
 
-For a new release, update the release tag in the recipe and the project
-version, then run the following from a clean checkout with the new build.
-The recipe checks ABI versions and symbols, includes the header and Apache
-license and writes a new artifact binding. Upload the resulting archive
-and matching source patch to the named GitHub release. Verify in a fresh
-depot with the override unset before updating dependent packages.
+For a new release, publish the Rust commits first and verify the recipe
+with the default Git base. Update the project version and the tag in
+[pack.jl](pack.jl). From a clean checkout, package the new library with
+the header from the same build. This validates ABI versions and symbols,
+includes the Apache license and updates `Artifacts.toml`.
 
 ```sh
 julia --startup-file=no pack.jl "$VORTEX_LIBRARY" \
-    /tmp/vortex-build/vortex/vortex-ffi/cinclude/vortex.h /tmp/vortex-dist
+    "$build/src/vortex/vortex-ffi/cinclude/vortex.h" "$build/dist"
 ```
+
+Upload the archive to the matching GitHub release. Verify installation
+in a fresh depot with `VORTEX_LIBRARY` unset before updating dependent
+packages.
 
 ## Maintenance
 
