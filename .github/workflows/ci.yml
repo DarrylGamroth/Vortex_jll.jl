@@ -1,5 +1,9 @@
 name: Julia
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -21,6 +25,11 @@ jobs:
       - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
         with:
           version: ${{ matrix.julia }}
+      # The default JLLWrappers interpreter mode does not emit Julia coverage counters.
+      - name: Compile wrapper methods for coverage
+        if: matrix.julia == '1'
+        run: |
+          printf '[JLLWrappers]\ndisable_optimization = false\n' > LocalPreferences.toml
       - name: Install dependencies
         shell: julia --startup-file=no --project=. {0}
         run: |
@@ -32,6 +41,11 @@ jobs:
         run: |
           using Pkg
           Pkg.test(; coverage = "${{ matrix.julia }}" == "1")
+      - name: Test explicit provider selection in a new process
+        if: matrix.julia == '1'
+        run: |
+          provider=$(julia --startup-file=no --project=. -e 'using Vortex_jll; print(libvortex_ffi)')
+          VORTEX_LIBRARY="$provider" julia --startup-file=no --project=. --code-coverage="@$PWD" test/override.jl
       - uses: julia-actions/julia-processcoverage@03114f09f119417c3242a9fb6e0b722676aedf38 # v1
         if: matrix.julia == '1'
       - name: Upload coverage to Codecov
