@@ -6,7 +6,7 @@
 
 The native library for [Vortex.jl](https://github.com/DarrylGamroth/Vortex.jl)
 and [VortexStreams.jl](https://github.com/DarrylGamroth/VortexStreams.jl).
-Version 0.1.0+0 ships the core and stream v1 ABIs in one CPU library for
+Version 0.1.1+0 ships the core and stream v1 ABIs in one CPU library for
 x86-64 Linux with glibc 2.39 or newer. CUDA and DuckDB are optional APIs
 and are absent from this build. Recording needs Linux io_uring.
 
@@ -44,7 +44,7 @@ and stream interfaces.
 The shipped 0.1.0+0 artifact and its checksums are unchanged. To reproduce
 that historical build, use the recipe at
 [`3339714`](https://github.com/DarrylGamroth/Vortex_jll.jl/blob/3339714101eff3cf0f8e3ac761f1081ee4a50325/build-native.sh).
-The current recipe targets the next CPU build and needs no release patch.
+The current recipe builds 0.1.1+0 and needs no release patch.
 
 Run from this repository on Linux with Rust stable (tested with 1.101.0),
 GCC, CMake, Clang, pkg-config, Git and Julia. The default Git base is

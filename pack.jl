@@ -34,7 +34,7 @@ function package(library, header, destination)
     dir = mkpath(abspath(destination))
     archive = joinpath(dir, "Vortex-$(triplet(platform))-$hash.tar.gz")
     digest = archive_artifact(hash, archive)
-    tag = "Vortex-v0.1.0%2B0"
+    tag = "Vortex-v0.1.1%2B0"
     url = "https://github.com/DarrylGamroth/Vortex_jll.jl/releases/download/$tag/$(basename(archive))"
     bind_artifact!(joinpath(@__DIR__, "Artifacts.toml"), "Vortex", hash;
                    platform, download_info = [(url, digest)], force = true)

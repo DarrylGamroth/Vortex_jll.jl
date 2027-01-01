@@ -1,6 +1,6 @@
 name = "Vortex_jll"
 uuid = "85f7f4a7-a12e-4ee9-8bd3-029d81bb7692"
-version = "0.1.0+0"
+version = "0.1.1+0"
 
 [deps]
 Artifacts = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
