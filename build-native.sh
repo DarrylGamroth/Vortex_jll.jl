@@ -13,7 +13,7 @@ fetch() {
     git -C "$1" checkout -q --detach "$2"
     test "$(git -C "$1" rev-parse HEAD)" = "$2"
 }
-fetch vortex de1b23455f4e16aa57b0de37eca5a076a7999b65
+fetch vortex 486877e31a3cd08e8b7561037b29ab06de79eef5
 fetch vortex-stream 8c3bfe1279bfe74e9d1d3fe220eed572d46b185f
 cd vortex
 export CARGO_PROFILE_RELEASE_STRIP=debuginfo

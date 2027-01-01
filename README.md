@@ -36,6 +36,11 @@ a new directory, verifies both checkouts and builds `vortex-ffi` with
 the standalone stream dependencies to the same Vortex types. Keep the
 two source directories side by side.
 
+Both JLL recipes use [Vortex at `486877e31`](https://github.com/DarrylGamroth/vortex/commit/486877e31a3cd08e8b7561037b29ab06de79eef5)
+and [vortex-stream at `8c3bfe1`](https://github.com/DarrylGamroth/vortex-stream/commit/8c3bfe1279bfe74e9d1d3fe220eed572d46b185f).
+Keep the two source pins in sync so both providers expose the same core
+and stream interfaces.
+
 The shipped 0.1.0+0 artifact and its checksums are unchanged. To reproduce
 that historical build, use the recipe at
 [`3339714`](https://github.com/DarrylGamroth/Vortex_jll.jl/blob/3339714101eff3cf0f8e3ac761f1081ee4a50325/build-native.sh).
@@ -43,8 +48,7 @@ The current recipe targets the next CPU build and needs no release patch.
 
 Run from this repository on Linux with Rust stable (tested with 1.101.0),
 GCC, CMake, Clang, pkg-config, Git and Julia. The default Git base is
-`https://github.com/DarrylGamroth`. Before publishing the pinned commits,
-or when using a local mirror, set `VORTEX_GIT_BASE` to a parent URL
+`https://github.com/DarrylGamroth`. For a local mirror, set `VORTEX_GIT_BASE` to a parent URL
 containing both `vortex` and `vortex-stream`. For sibling local repositories
 use `export VORTEX_GIT_BASE="file://$(dirname "$PWD")"`. Git reads the
 pinned commits even when a local checkout has uncommitted changes.
