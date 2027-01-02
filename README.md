@@ -8,7 +8,9 @@ The native library for [Vortex.jl](https://github.com/DarrylGamroth/Vortex.jl)
 and [VortexStreams.jl](https://github.com/DarrylGamroth/VortexStreams.jl).
 Version 0.1.3+0 ships the core and stream v1 ABIs in one CPU library for
 x86-64 Linux with glibc 2.39 or newer. CUDA and DuckDB are optional APIs
-and are absent from this build. Recording needs Linux io_uring.
+and are absent from this build. Planned file recording needs Linux
+io_uring. [Heap and memfd feeds](https://github.com/DarrylGamroth/VortexStreams.jl#volatile-streams-and-early-checkpoints)
+use bounded host memory without file rotation or io_uring.
 
 ## Install
 
@@ -54,7 +56,7 @@ containing `vortex`. Cargo fetches the pinned stream sources independently.
 
 ```sh
 build=$(mktemp -d)
-RUSTUP_TOOLCHAIN=stable ./build-native.sh "$build/src"
+./build-native.sh "$build/src"
 export VORTEX_LIBRARY="$build/src/vortex/target/release/libvortex_ffi.so"
 julia --startup-file=no --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
 julia --startup-file=no --project=. test/override.jl
