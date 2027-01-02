@@ -14,7 +14,10 @@ function package(library, header, destination)
         version == 1 && stream == 1 || error("expected the combined v1 CPU and stream ABI")
         for symbol in (:vx_dataset_clock, :vx_has_duckdb, :vx_dataset_table, :vx_time_query,
                        :vx_timeline_source, :vx_time_index_source, :vx_window_plan_open,
-                       :vx_window_plan_start, :vx_window_plan_next, :vx_window_plan_free)
+                       :vx_window_plan_start, :vx_window_plan_next, :vx_window_plan_free,
+                       :vx_observation_open, :vx_observation_tail, :vx_observation_rows,
+                       :vx_observation_window, :vx_observation_verify,
+                       :vx_observation_get_stats, :vx_observation_release, :vx_observation_free)
             dlsym(handle, symbol)
         end
         ccall(dlsym(handle, :vx_has_duckdb), Bool, ()) &&
@@ -34,7 +37,7 @@ function package(library, header, destination)
     dir = mkpath(abspath(destination))
     archive = joinpath(dir, "Vortex-$(triplet(platform))-$hash.tar.gz")
     digest = archive_artifact(hash, archive)
-    tag = "Vortex-v0.1.1%2B1"
+    tag = "Vortex-v0.1.2%2B0"
     url = "https://github.com/DarrylGamroth/Vortex_jll.jl/releases/download/$tag/$(basename(archive))"
     bind_artifact!(joinpath(@__DIR__, "Artifacts.toml"), "Vortex", hash;
                    platform, download_info = [(url, digest)], force = true)

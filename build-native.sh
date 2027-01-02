@@ -4,7 +4,7 @@
 # Cargo.lock pins the stream crates used by this Vortex revision.
 set -euo pipefail
 base=${VORTEX_GIT_BASE:-https://github.com/DarrylGamroth}
-revision=51f6dec2d43bdddda091290a9f53c3e887e976d4
+revision=852d2940ec1465b312431f581228db62074c3e52
 mkdir -- "${1:?usage: ./build-native.sh NEW_DIRECTORY}"
 cd -- "$1"
 git init -q -b build vortex

@@ -1,9 +1,9 @@
 [[Vortex]]
 arch = "x86_64"
-git-tree-sha1 = "7ed2ad3db30a43eab17a164d2f099d057afd3b84"
+git-tree-sha1 = "7ca7ff24bf3d0b0441cb184520fc7253ff0ddf02"
 libc = "glibc"
 os = "linux"
 
     [[Vortex.download]]
-    sha256 = "274b259527c998b8d60935665811bb9c7674446a1506fbd22daf865f5cba8f13"
-    url = "https://github.com/DarrylGamroth/Vortex_jll.jl/releases/download/Vortex-v0.1.1%2B1/Vortex-x86_64-linux-gnu-7ed2ad3db30a43eab17a164d2f099d057afd3b84.tar.gz"
+    sha256 = "a3432ce3f713fb9d11e32f155d7b529f24c9c88793e4f045888093ddcdc5e9a7"
+    url = "https://github.com/DarrylGamroth/Vortex_jll.jl/releases/download/Vortex-v0.1.2%2B0/Vortex-x86_64-linux-gnu-7ca7ff24bf3d0b0441cb184520fc7253ff0ddf02.tar.gz"
