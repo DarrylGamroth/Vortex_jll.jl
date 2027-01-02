@@ -11,7 +11,10 @@ using Vortex_jll
         for name in (:vx_window_plan_open,
                      :vx_observation_open, :vx_observation_tail, :vx_observation_rows,
                      :vx_observation_window, :vx_observation_verify,
-                     :vx_observation_get_stats, :vx_observation_release, :vx_observation_free)
+                     :vx_observation_get_stats, :vx_observation_release, :vx_observation_free,
+                     :vx_history_open, :vx_history_follow, :vx_history_export,
+                     :vx_history_project, :vx_history_bounds, :vx_history_read,
+                     :vx_history_release, :vx_history_reader_free, :vx_history_free)
             @test dlsym(handle, name) != C_NULL
         end
     end

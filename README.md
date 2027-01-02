@@ -6,7 +6,7 @@
 
 The native library for [Vortex.jl](https://github.com/DarrylGamroth/Vortex.jl)
 and [VortexStreams.jl](https://github.com/DarrylGamroth/VortexStreams.jl).
-Version 0.1.2+0 ships the core and stream v1 ABIs in one CPU library for
+Version 0.1.3+0 ships the core and stream v1 ABIs in one CPU library for
 x86-64 Linux with glibc 2.39 or newer. CUDA and DuckDB are optional APIs
 and are absent from this build. Recording needs Linux io_uring.
 
@@ -34,16 +34,18 @@ Julia. Keep one provider for the process lifetime, including finalizers.
 in a new directory, verifies the revision and builds `vortex-ffi` with
 `--locked --features stream`.
 
-The v1 stream ABI now includes all eight bounded observation functions.
-Both JLL recipes use [Vortex at `852d2940e`](https://github.com/DarrylGamroth/vortex/commit/852d2940ec1465b312431f581228db62074c3e52)
-and [vortex-stream at `9ee795a`](https://github.com/DarrylGamroth/vortex-stream/commit/9ee795a4e4ee45e11fc6379a547b80e97a505b9f).
+The v1 stream ABI adds nine history functions for bounded heap and memfd
+recordings and early file queries. It also includes window reductions and
+all eight bounded observation functions.
+Both JLL recipes use [Vortex at `3c6addce3`](https://github.com/DarrylGamroth/vortex/commit/3c6addce390c8615369d75407cc0854079a9d776)
+and [vortex-stream at `eb49616`](https://github.com/DarrylGamroth/vortex-stream/commit/eb4961674b980771328d459a855d1cb3cf75e71c).
 The fork pins the stream crates in Cargo.toml and Cargo.lock. Both
 providers should use the same fork revision for core and stream ABI parity.
 
 The shipped 0.1.0+0 artifact and its checksums are unchanged. To reproduce
 that historical build, use the recipe at
 [`3339714`](https://github.com/DarrylGamroth/Vortex_jll.jl/blob/3339714101eff3cf0f8e3ac761f1081ee4a50325/build-native.sh).
-The current recipe builds 0.1.2+0 and needs no release patch.
+The current recipe builds 0.1.3+0 and needs no release patch.
 
 Run from this repository on Linux with Rust stable (tested with 1.101.0),
 GCC, CMake, Clang, pkg-config, Git and Julia. The default Git base is
